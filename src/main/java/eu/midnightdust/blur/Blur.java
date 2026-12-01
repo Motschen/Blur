@@ -33,7 +33,13 @@ import net.neoforged.fml.common.Mod;
 public class Blur {
     public static final String MOD_ID = "blur";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+    private static boolean initialized;
+
     public static void init() {
+        // Fabric runs both the main and client entrypoints. A second MidnightConfig.init would capture the
+        // already loaded values as the defaults, breaking reset to default
+        if (initialized) return;
+        initialized = true;
         BlurConfig.init(MOD_ID, BlurConfig.class);
         if (BlurConfig.configVersion < 3) {
             BlurConfig.forceEnabledScreens.add("mezz.jei.gui.recipes.RecipesGui");
