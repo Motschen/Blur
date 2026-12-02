@@ -39,6 +39,10 @@ public class BlurConfig extends MidnightConfig {
     public static boolean darkenTitleScreen = false;
     @Entry(category = SCREENS)
     public static boolean reduceInGameBlur = false;
+    //? if > 1.21.5 {
+    @Entry(category = SCREENS)
+    public static boolean excludeHudFromBlur = false;
+    //?}
     @Comment(category = SCREENS, centered = true)
     public static Comment _advanced;
     @Entry(category = SCREENS)
