@@ -9,9 +9,6 @@
   "entrypoints": {
     "main": [
       "eu.midnightdust.blur.Blur\$BlurFabric"
-    ],
-    "client": [
-      "eu.midnightdust.blur.Blur\$BlurFabric"
     ]
   },
   "contact": {
