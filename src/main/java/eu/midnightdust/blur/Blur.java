@@ -36,8 +36,6 @@ public class Blur {
     private static boolean initialized;
 
     public static void init() {
-        // Fabric runs both the main and client entrypoints. A second MidnightConfig.init would capture the
-        // already loaded values as the defaults, breaking reset to default
         if (initialized) return;
         initialized = true;
         BlurConfig.init(MOD_ID, BlurConfig.class);
