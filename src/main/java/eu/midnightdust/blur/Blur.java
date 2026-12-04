@@ -22,8 +22,7 @@ import org.joml.Matrix3x2f;
 *///?}
 
 //? fabric {
-/*import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.api.ModInitializer;
+/*import net.fabricmc.api.ModInitializer;
 *///?} else if neoforge {
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
@@ -243,14 +242,9 @@ public class Blur {
     }
 
     //? fabric {
-    /*public static class BlurFabric implements ModInitializer, ClientModInitializer {
+    /*public static class BlurFabric implements ModInitializer {
         @Override
         public void onInitialize() {
-            Blur.init();
-        }
-
-        @Override
-        public void onInitializeClient() {
             Blur.init();
         }
     }
