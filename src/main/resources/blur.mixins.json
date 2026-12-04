@@ -16,7 +16,6 @@
     "MixinDeathScreen",
     "MixinDeathScreen$MixinTitleConfirmScreen",
     "MixinGui",
-    "MixinHud",
     "MixinOptions",
     "MixinScreen",
     "MixinTitleScreen"

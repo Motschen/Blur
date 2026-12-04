@@ -3,7 +3,6 @@ package eu.midnightdust.blur.mixin;
 //? if > 1.21.5 {
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import eu.midnightdust.blur.config.BlurConfig;
 import eu.midnightdust.blur.util.HudStrataTracker;
 import java.util.ArrayList;
 import java.util.List;
@@ -48,19 +47,19 @@ public abstract class GuiRenderStateMixin implements HudStrataTracker {
         // call the original function for compatibility with other mods that modify it
         original.call();
 
-        if (BlurConfig.excludeHudFromBlur && !blur$hudStrata.isEmpty()) {
+        if (!blur$hudStrata.isEmpty()) {
             strata.removeAll(blur$hudStrata);
             int blurIndex = strata.size() - 1;
             strata.addAll(blurIndex, blur$hudStrata);
             firstStratumAfterBlur = blurIndex;
+            blur$hudStrata.clear();
         }
     }
 
     @Override
     public void blur$captureHud() {
-        blur$hudStrata.clear();
-        if (firstStratumAfterBlur != Integer.MAX_VALUE) return;
-        blur$hudStrata.addAll(strata);
+        if (!blur$hudStrata.isEmpty() || firstStratumAfterBlur != Integer.MAX_VALUE || strata.size() < 2) return;
+        blur$hudStrata.addAll(strata.subList(1, strata.size()));
         nextStratum();
     }
 
