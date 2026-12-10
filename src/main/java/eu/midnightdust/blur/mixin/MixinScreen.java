@@ -41,7 +41,7 @@ public abstract class MixinScreen {
              /*method = "render"
             *///?}
     )
-    public void blur$renderDebugHud(GuiGraphicsExtractor context, int i, int j, float f, CallbackInfo ci) {
+    public void blur$renderDebugHud(GuiGraphicsExtractor context/*? if < 26.4 {*/ /*, int mouseX, int mouseY, float delta *//*?}*/, CallbackInfo ci) {
         if (BlurConfig.showScreenID && Blur.getCurrentScreen() != null) {
             DebugHudRenderer.renderLine(context, minecraft.font, Blur.getCurrentScreen().getClass().getCanonicalName(), 2, new Color(0xff80dfff), true);
         }
