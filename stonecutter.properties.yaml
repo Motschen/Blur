@@ -91,3 +91,23 @@ fabric:deps: # https://fabricmc.net/develop/
     fabric_api: 0.170.0+26.3
   "26.4":
     fabric_api: 0.169.4+26.4
+
+neoforge:deps: # https://neoforged.net/
+  "1.21.1":
+    neoforge_loader: 21.1.66
+  "1.21.5":
+    neoforge_loader: 21.5.98
+  "1.21.8":
+    neoforge_loader: 21.8.50
+  "1.21.10":
+    neoforge_loader: 21.10.47-beta
+  "1.21.11":
+    neoforge_loader: 21.11.3-beta
+  "26.1":
+    neoforge_loader: 26.1.0.1-beta
+  "26.2":
+    neoforge_loader: 26.2.0.1-beta
+  "26.3":
+    neoforge_loader: 26.3.0.0-beta
+  "26.4":
+    neoforge_loader: 26.4.0.4-beta
