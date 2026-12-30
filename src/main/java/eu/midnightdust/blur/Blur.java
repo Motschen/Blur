@@ -22,7 +22,6 @@ import org.joml.Matrix3x2f;
 *///?}
 
 //? fabric {
-import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.ModInitializer;
 //?} else if neoforge {
 /*import net.neoforged.api.distmarker.Dist;
@@ -30,11 +29,11 @@ import net.neoforged.fml.common.Mod;
 *///?}
 
 
-public class Blur {
+public class Blur /*? fabric {*/ implements ModInitializer /*?}*/ {
     public static final String MOD_ID = "blur";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     public static void init() {
-        BlurConfig.init(MOD_ID, BlurConfig.class);
+        BlurConfig.register(MOD_ID, BlurConfig.class);
         if (BlurConfig.configVersion < 3) {
             BlurConfig.forceEnabledScreens.add("mezz.jei.gui.recipes.RecipesGui");
             BlurConfig.forceEnabledScreens.add("me.shedaniel.rei.impl.client.gui.screen.DefaultDisplayViewingScreen");
@@ -242,19 +241,14 @@ public class Blur {
         }
     }
 
-    //? fabric {
-    public static class BlurFabric implements ModInitializer, ClientModInitializer {
-        @Override
-        public void onInitialize() {
-            Blur.init();
-        }
-
-        @Override
-        public void onInitializeClient() {
-            Blur.init();
-        }
+    //? if fabric {
+    @Override
+    public void onInitialize() {
+        Blur.init();
     }
-    //?} else if neoforge {
+    //?}
+
+    //? if neoforge {
     /*@Mod(value = Blur.MOD_ID, dist = Dist.CLIENT)
     public static class BlurNeoForge {
         public BlurNeoForge() {
