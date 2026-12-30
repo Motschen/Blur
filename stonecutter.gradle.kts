@@ -2,12 +2,24 @@ import org.gradle.kotlin.dsl.replace
 
 plugins {
     id("dev.kikugie.stonecutter")
-    id("me.modmuss50.mod-publish-plugin") version "0.8.4" apply false
+    id("me.modmuss50.mod-publish-plugin") version "2.2.0" apply false
 }
 stonecutter active "26.4-fabric" /* [SC] DO NOT EDIT */
 
 // See https://stonecutter.kikugie.dev/wiki/config/params
 stonecutter parameters {
+    val (version, loader) = current.project.split('-', limit = 2)
+
+    // Makes version- and loader-specific properties apply from `stoncutter.properties.toml`
+    properties {
+        tags(version, loader)
+    }
+
+    // Adds constants to Stonecutter comments (i.e. for `//? if fabric {...`)
+    constants {
+        match(loader, "fabric", "neoforge")
+    }
+
     swaps["mod_version"] = "\"" + property("mod.version") + "\";"
     swaps["minecraft"] = "\"" + node.metadata.version + "\";"
     constants["release"] = property("mod.id") != "template"
