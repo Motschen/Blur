@@ -24,7 +24,7 @@ public abstract class MixinTitleScreen extends Screen {
     //~ if >= 26.1 'render' -> 'extract' {
     @Inject(method = "extractBackground", at = @At(value = "HEAD"))
     //~ if >= 26.1 'GuiGraphics' -> 'GuiGraphicsExtractor'
-    private void blur$extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    private void blur$extractBackground(GuiGraphicsExtractor context/*? if < 26.4 {*/ /*, int mouseX, int mouseY, float delta *//*?}*/, CallbackInfo ci) {
         if (Blur.canBlur(context)) super.extractBlurredBackground(/*? if > 1.21.5 {*/ context /*?} else if <= 1.21.1 {*/ /*delta *//*?}*/);
         Blur.blurRadiusAnimation.setTarget(BlurConfig.blurTitleScreen ? BlurRadiusAnimationTarget.FadeIn : BlurRadiusAnimationTarget.FadeOut);
         if (BlurConfig.useGradient) super.extractMenuBackground(context);

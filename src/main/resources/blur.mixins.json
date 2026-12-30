@@ -14,7 +14,7 @@
     "MixinBookSignScreen",
     "MixinBookViewScreen",
     "MixinDeathScreen",
-    "MixinDeathScreen$MixinTitleConfirmScreen",
+    "MixinDeathScreen\$MixinTitleConfirmScreen",
     "MixinGui",
     "MixinOptions",
     "MixinScreen",

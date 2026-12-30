@@ -39,6 +39,10 @@ public class BlurConfig extends MidnightConfig {
     public static boolean darkenTitleScreen = false;
     @Entry(category = SCREENS)
     public static boolean reduceInGameBlur = false;
+    //? if > 1.21.5 {
+    @Entry(category = SCREENS)
+    public static boolean excludeHudFromBlur = false;
+    //?}
     @Comment(category = SCREENS, centered = true)
     public static Comment _advanced;
     @Entry(category = SCREENS)
@@ -108,7 +112,7 @@ public class BlurConfig extends MidnightConfig {
 
     @Override
     public void onTabInit(String tabName, MidnightConfigListWidget list, MidnightConfigScreen screen) {
-        if (Objects.equals(tabName, STYLE)) {
+        if (Objects.equals(tabName, STYLE) || Objects.equals(tabName, "blur.midnightconfig.category.style")) {
             EntryInfo centered = new EntryInfo(null, Blur.MOD_ID);
             centered.comment = new Comment(){
                 @Override

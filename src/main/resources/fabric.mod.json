@@ -8,10 +8,7 @@
   "icon": "assets/blur/icon.png",
   "entrypoints": {
     "main": [
-      "eu.midnightdust.blur.Blur\$BlurFabric"
-    ],
-    "client": [
-      "eu.midnightdust.blur.Blur\$BlurFabric"
+      "eu.midnightdust.blur.Blur"
     ]
   },
   "contact": {
