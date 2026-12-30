@@ -10,6 +10,8 @@
   "blur.midnightconfig.blurSigns": "Apply Blur to Signs",
   "blur.midnightconfig.blurTitleScreen": "Apply Blur to Title Screen",
   "blur.midnightconfig.reduceInGameBlur": "Reduce Blur on In-Game Screens",
+  "blur.midnightconfig.excludeHudFromBlur": "Keep HUD Sharp Behind Screens",
+  "blur.midnightconfig.excludeHudFromBlur.tooltip": "Draws the hotbar, health, effects and other HUD elements on top of the blur instead of blurring them",
   "blur.midnightconfig.darkenTitleScreen": "Darken Title Screen Background",
   "blur.midnightconfig.fadeTimeMillis": "Fade Time (in milliseconds)",
   "blur.midnightconfig.fadeOutTimeMillis": "Fade Out Time (in milliseconds)",
