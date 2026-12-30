@@ -1,3 +1,13 @@
+## Blur+ v6.4.0
+- Added option to keep the HUD sharp behind blurred screens by [@Polyfrost](https://github.com/Polyfrost) in [#170](https://github.com/Motschen/Blur/pull/170)
+- Port to Minecraft 26.4 (Deep Freeze) by [@amiralimollaei](https://github.com/amiralimollaei) in [#172](https://github.com/Motschen/Blur/pull/172)
+- Added Japanese translation (ja_jp) by [@Raruasu](https://github.com/Raruasu) in [#174](https://github.com/Motschen/Blur/pull/174)
+- Updated Spanish translations (es_ar) by [@Texaliuz](https://github.com/Texaliuz) in [#165](https://github.com/Motschen/Blur/pull/165)
+- Switch to stonecutter.toml build system
+- Fix compilation on NeoForge
+- Fix compilation and non-working reset buttons on Fabric
+- Fix blur radius slider on Fabric 26.4
+
 ## Blur+ v6.3.1
 Thanks a bunch to [@amiralimollaei](https://github.com/amiralimollaei) for submitting the following change in [#164](https://github.com/Motschen/Blur/pull/164):
 - Fix crash in nested screens (such as the new friends menu) 
