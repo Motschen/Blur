@@ -2,7 +2,7 @@ import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.15-SNAPSHOT" // For unobfuscated releases (>= 26.1)
+    id("net.fabricmc.fabric-loom") version "1.19-SNAPSHOT" // For unobfuscated releases (>= 26.1)
     id("me.modmuss50.mod-publish-plugin")
     `maven-publish`
 }

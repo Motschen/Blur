@@ -1,5 +1,5 @@
 plugins {
-    id("dev.architectury.loom") version "1.13-SNAPSHOT"
+    id("dev.architectury.loom") version "1.17-SNAPSHOT"
     id("me.modmuss50.mod-publish-plugin")
     `maven-publish`
 }
