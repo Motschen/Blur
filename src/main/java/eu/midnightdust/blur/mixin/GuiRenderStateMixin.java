@@ -32,7 +32,7 @@ public abstract class GuiRenderStateMixin {
         // closest final image to blurring twice; which fixes all the "can only blur once per frame" crashes.
 
         // just blur after terrain to exclude hud from blur while in game
-        if (Minecraft.getInstance().level != null && (Blur.blurRadiusAnimation.terrainOnlyBlur)) {
+        if (Minecraft.getInstance().level != null && Blur.blurRadiusAnimation.terrainOnlyBlur && Blur.blurRadiusAnimation.getCurrentValue() > 0.01) {
             this.blur$blurAfterTerrainStratum();
             return;
         }
