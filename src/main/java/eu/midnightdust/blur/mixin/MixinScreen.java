@@ -23,19 +23,17 @@ import java.awt.*;
 
 @Mixin(Screen.class)
 public abstract class MixinScreen {
-    //~ if >= 26.1 'GuiGraphics' -> 'GuiGraphicsExtractor' {
     @Shadow protected Minecraft minecraft;
-    //~ if >= 26.1 'render' -> 'extract'
-    @Shadow protected abstract void extractBlurredBackground(/*? if > 1.21.5 {*/ GuiGraphicsExtractor context /*?} else if <= 1.21.1 {*/ /*float delta *//*?}*/);
+    @Shadow protected abstract void extractBlurredBackground(/*? if > 1.21.5 {*/ GuiGraphicsExtractor context /*?} elif <= 1.21.1 {*/ /*float delta *//*?}*/);
 
 
     @Inject(
             at = @At("TAIL"),
             //? if >= 26.1 {
             method = "extractRenderStateWithTooltipAndSubtitles"
-            //?} else if > 1.21.8 {
+            //?} elif > 1.21.8 {
             /*method = "renderWithTooltipAndSubtitles"
-            *///?} else if > 1.21.1 {
+            *///?} elif > 1.21.1 {
              /*method = "renderWithTooltip"
             *///?} else {
              /*method = "render"
@@ -47,17 +45,15 @@ public abstract class MixinScreen {
         }
     }
 
-    //~ if >= 26.1 'render' -> 'extract'
     @Inject(at = @At("HEAD"), method = "extractBlurredBackground")
     public void blur$onRenderBlurredBackground(CallbackInfo ci) {
-        // if the screen tries to call `renderBlurredBackground` we can determine the screen had a blurred background,
+        // if the screen tries to call `extractBlurredBackground` we can determine the screen had a blurred background,
         // and we can set the blur animation to fade-in mode
         Blur.blurRadiusAnimation.setTarget(BlurRadiusAnimationTarget.FadeIn);
     }
 
     @Inject(
             at = @At("HEAD"),
-            //~ if >= 26.1 'render' -> 'extract'
             method = "extractTransparentBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V" // used by screens while in a level
     )
     private void blur$onScreenBackground(GuiGraphicsExtractor context, CallbackInfo ci) {
@@ -66,7 +62,6 @@ public abstract class MixinScreen {
 
     @Inject(
             at = @At("HEAD"),
-            //~ if >= 26.1 'render' -> 'extract'
             method = "extractMenuBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIII)V" // used by screens while not in a level
     )
     private void blur$onScreenBackground(GuiGraphicsExtractor context, int i, int j, int k, int l, CallbackInfo ci) {
@@ -85,19 +80,16 @@ public abstract class MixinScreen {
                 !BlurConfig.forceDisabledScreens.contains(this.getClass().getCanonicalName())
                 && Blur.canBlur(context)
         ) {
-            //~ if >= 26.1 'render' -> 'extract'
-            this.extractBlurredBackground(/*? if > 1.21.5 {*/ context /*?} else if <= 1.21.1 {*/ /*minecraft.getTimer().getGameTimeDeltaTicks() *//*?}*/);
+            this.extractBlurredBackground(/*? if > 1.21.5 {*/ context /*?} elif <= 1.21.1 {*/ /*minecraft.getTimer().getGameTimeDeltaTicks() *//*?}*/);
         }
     }
 
-    //~ if >= 26.1 'render' -> 'extract' {
     @WrapOperation(
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/gui/screens/Screen;extractMenuBackgroundTexture(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/resources/Identifier;IIFFII)V"),
             method = "extractMenuBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIII)V"
     )
-    //~}
     private static void blur$replaceMenuBackground(GuiGraphicsExtractor context, Identifier identifier, int i, int j, float k, float l, int m, int n, Operation<Void> original) {
         if (BlurConfig.useGradient) {
             Blur.renderRotatedGradient(context);  // draw our gradient as background
@@ -111,7 +103,6 @@ public abstract class MixinScreen {
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fillGradient(IIIIII)V"
             ),
-            //~ if >= 26.1 'render' -> 'extract'
             method = "extractTransparentBackground"
     )
     private static void blur$replaceTransparentBackground(GuiGraphicsExtractor context, int i, int j, int k, int l, int m, int n, Operation<Void> original) {
@@ -121,5 +112,4 @@ public abstract class MixinScreen {
             original.call(context, i, j, k, l, m, n);  // draw the original background
         }
     }
-    //~}
 }

@@ -21,14 +21,11 @@ public abstract class MixinTitleScreen extends Screen {
 
     // force the TitleScreen to also render a blurred background and menu background, but don't fade-in animations
     // unless blurTitleScreen or darkenTitleScreen is enabled
-    //~ if >= 26.1 'render' -> 'extract' {
     @Inject(method = "extractBackground", at = @At(value = "HEAD"))
-    //~ if >= 26.1 'GuiGraphics' -> 'GuiGraphicsExtractor'
     private void blur$extractBackground(GuiGraphicsExtractor context/*? if < 26.4 {*/ /*, int mouseX, int mouseY, float delta *//*?}*/, CallbackInfo ci) {
-        if (Blur.canBlur(context)) super.extractBlurredBackground(/*? if > 1.21.5 {*/ context /*?} else if <= 1.21.1 {*/ /*delta *//*?}*/);
+        if (Blur.canBlur(context)) super.extractBlurredBackground(/*? if > 1.21.5 {*/ context /*?} elif <= 1.21.1 {*/ /*delta *//*?}*/);
         Blur.blurRadiusAnimation.setTarget(BlurConfig.blurTitleScreen ? BlurRadiusAnimationTarget.FadeIn : BlurRadiusAnimationTarget.FadeOut);
         if (BlurConfig.useGradient) super.extractMenuBackground(context);
         Blur.backgroundAlphaAnimation.setTarget(BlurConfig.darkenTitleScreen ? BackgroundAlphaAnimationTarget.FadeIn : BackgroundAlphaAnimationTarget.FadeOut);
     }
-    //~}
 }

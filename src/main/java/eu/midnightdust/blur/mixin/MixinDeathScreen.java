@@ -20,8 +20,6 @@ public class MixinDeathScreen extends Screen {
     }
 
     // forces death screen to also render a blurred background
-    //~ if >= 26.1 'render' -> 'extract' {
-    //~ if >= 26.1 'GuiGraphics' -> 'GuiGraphicsExtractor' {
     @Inject(
             method = "extractBackground",
             at = @At(
@@ -30,10 +28,8 @@ public class MixinDeathScreen extends Screen {
     )
     private void blur$extractBackground(GuiGraphicsExtractor context/*? if < 26.4 {*/ /*, int mouseX, int mouseY, float delta *//*?}*/, CallbackInfo ci) {
         if (BlurConfig.reduceInGameBlur) Blur.reducedBlur = true;
-        if (BlurConfig.blurDeathScreen && Blur.canBlur(context)) this.extractBlurredBackground(/*? if > 1.21.5 {*/ context /*?} else if <= 1.21.1 {*/ /*delta *//*?}*/);
+        if (BlurConfig.blurDeathScreen && Blur.canBlur(context)) this.extractBlurredBackground(/*? if > 1.21.5 {*/ context /*?} elif <= 1.21.1 {*/ /*delta *//*?}*/);
     }
-    //~}
-    //~}
 
     @Mixin(DeathScreen.TitleConfirmScreen.class)
     public static class MixinTitleConfirmScreen extends ConfirmScreen {
@@ -42,8 +38,6 @@ public class MixinDeathScreen extends Screen {
         }
 
         // forces death screen to also render a blurred background
-        //~ if >= 26.1 'render' -> 'extract' {
-        //~ if >= 26.1 'GuiGraphics' -> 'GuiGraphicsExtractor' {
         @Inject(
                 method = "extractBackground",
                 at = @At(
@@ -52,9 +46,7 @@ public class MixinDeathScreen extends Screen {
         )
         private void blur$extractBackground(GuiGraphicsExtractor context/*? if < 26.4 {*/ /*, int mouseX, int mouseY, float delta *//*?}*/, CallbackInfo ci) {
             if (BlurConfig.reduceInGameBlur) Blur.reducedBlur = true;
-            if (BlurConfig.blurDeathScreen && Blur.canBlur(context)) this.extractBlurredBackground(/*? if > 1.21.5 {*/ context /*?} else if <= 1.21.1 {*/ /*delta *//*?}*/);
+            if (BlurConfig.blurDeathScreen && Blur.canBlur(context)) this.extractBlurredBackground(/*? if > 1.21.5 {*/ context /*?} elif <= 1.21.1 {*/ /*delta *//*?}*/);
         }
-        //~}
-        //~}
     }
 }

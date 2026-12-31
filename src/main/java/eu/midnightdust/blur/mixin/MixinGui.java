@@ -38,7 +38,7 @@ public class MixinGui {
     // calls `onRender` at the start of a render pass
     @Inject(
             at = @At("HEAD"),
-            method = /*? if < 26.1 {*//* "render" *//*? } else if < 26.2 {*/ /*"extract" *//*? } else { */"extractRenderState" /*?}*/
+            method = /*? if < 26.1 {*/ /*"render" *//*? } elif < 26.2 {*/ /*"extract" *//*? } else { */"extractRenderState" /*?}*/
     )
     public void blur$onRender(DeltaTracker deltaTracker, /*? if >= 26.2 { */ boolean shouldRenderLevel, /*? }*/ boolean resourcesLoaded, CallbackInfo ci) {
         Blur.onRender();
@@ -47,7 +47,7 @@ public class MixinGui {
     // calls `onRenderEnd` at the end of a render pass
     @Inject(
             at = @At("TAIL"),
-            method = /*? if < 26.1 {*//* "render" *//*? } else if < 26.2 {*/ /*"extract" *//*? } else { */"extractRenderState" /*?}*/
+            method = /*? if < 26.1 {*/ /*"render" *//*? } elif < 26.2 {*/ /*"extract" *//*? } else { */"extractRenderState" /*?}*/
     )
     public void blur$onRenderEnd(DeltaTracker deltaTracker, /*? if >= 26.2 { */ boolean shouldRenderLevel, /*? }*/ boolean resourcesLoaded, CallbackInfo ci) {
         Blur.onRenderEnd();
@@ -55,7 +55,7 @@ public class MixinGui {
 
     // before beginning to render a screen, if we're in a level and there's no screens, we draw our own background
     @ModifyVariable(
-            method = /*? if < 26.1 {*//* "render" *//*? } else if < 26.2 {*/ /*"extractGui" *//*? } else { */"extractRenderState" /*?}*/,
+            method = /*? if < 26.1 {*/ /*"render" *//*? } elif < 26.2 {*/ /*"extractGui" *//*? } else { */"extractRenderState" /*?}*/,
             at = @At(
                     value = "FIELD",
                     target = /*? if >= 26.2 {*/
@@ -68,15 +68,14 @@ public class MixinGui {
             ),
             ordinal = 0
     )
-    //~ if >= 26.1 'GuiGraphics' -> 'GuiGraphicsExtractor'
     public GuiGraphicsExtractor blur$beforeRenderScreen1(GuiGraphicsExtractor context) {
         //? if > 1.21.5 {
         if (BlurConfig.excludeHudFromBlur) {
-            ((HudStrataTracker) ((GuiGraphicsAccessor) context).getGuiRenderState()).blur$captureHud();
+            ((HudStrataTracker) ((GuiRenderStateGetter) context).getGuiRenderState()).blur$captureHud();
         }
         //?}
         if (Blur.getCurrentScreen() == null && minecraft.level != null) {
-            Blur.renderBackground(context);
+            Blur.extractBackground(context);
         }
         return context;
     }

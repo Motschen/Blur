@@ -13,7 +13,6 @@ public class DebugHudRenderer {
     public static final int BACKGROUND_ALPHA = 0x90;
     public static final int LINE_HEIGHT = 9;
 
-    //~ if >= 26.1 'GuiGraphics' -> 'GuiGraphicsExtractor'
     public static void renderLine(GuiGraphicsExtractor graphics, Font font, String text, int lineY, Color color, boolean left) {
         if (Strings.isNullOrEmpty(text)) return;
         Objects.requireNonNull(font);

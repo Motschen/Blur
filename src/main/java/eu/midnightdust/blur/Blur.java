@@ -14,7 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 //? if > 1.21.5 {
-import eu.midnightdust.blur.mixin.GuiGraphicsAccessor;
+import eu.midnightdust.blur.mixin.GuiRenderStateGetter;
 import eu.midnightdust.blur.mixin.GuiRenderStateAccessor;
 import org.joml.Matrix3x2f;
 //?} else {
@@ -29,7 +29,7 @@ import net.neoforged.fml.common.Mod;
 *///?}
 
 
-public class Blur /*? fabric {*/ implements ModInitializer /*?}*/ {
+public class Blur /*? if fabric{*/ implements ModInitializer /*?}*/ {
     public static final String MOD_ID = "blur";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     public static void init() {
@@ -76,10 +76,9 @@ public class Blur /*? fabric {*/ implements ModInitializer /*?}*/ {
          *///?}
     }
 
-    //~ if >= 26.1 'GuiGraphics' -> 'GuiGraphicsExtractor'
     public static boolean canBlur(GuiGraphicsExtractor graphics) {
         //? if > 1.21.5 {
-        return ((GuiRenderStateAccessor) ((GuiGraphicsAccessor) graphics).getGuiRenderState()).getFirstStratumAfterBlur() == Integer.MAX_VALUE;
+        return ((GuiRenderStateAccessor) ((GuiRenderStateGetter) graphics).getGuiRenderState()).getFirstStratumAfterBlur() == Integer.MAX_VALUE;
         //?} else {
         /*return true;
          *///?}
@@ -111,8 +110,7 @@ public class Blur /*? fabric {*/ implements ModInitializer /*?}*/ {
         }
     }
 
-    //~ if >= 26.1 'GuiGraphics' -> 'GuiGraphicsExtractor'
-    public static void renderBlurredBackground(GuiGraphicsExtractor context) {
+    public static void extractBlurredBackground(GuiGraphicsExtractor context) {
         if (blurRadiusAnimation.getCurrentValue() < 0.001F) return; // there's no blur to apply
 
         //? if > 1.21.5 {
@@ -124,17 +122,16 @@ public class Blur /*? fabric {*/ implements ModInitializer /*?}*/ {
         *///?}
     }
 
-    //~ if >= 26.1 'GuiGraphics' -> 'GuiGraphicsExtractor'
-    public static void renderBackground(GuiGraphicsExtractor context) {
+    public static void extractBackground(GuiGraphicsExtractor context) {
         //? if > 1.21.5 {
         context.nextStratum();  // actually draw the background on EVERYTHING behind it
         //?}
         if (!forceRenderedBackground) {
-            Blur.renderBlurredBackground(context);
+            Blur.extractBlurredBackground(context);
             Blur.renderRotatedGradient(context);
             forceRenderedBackground = true;
         } else {
-            Blur.LOGGER.debug("renderBackground has been called multiple times in one render pass: {}, " +
+            Blur.LOGGER.debug("extractBackground has been called multiple times in one render pass: {}, " +
                             "blur radius animation target: {}, background alpha animation target: {}",
                     getCurrentScreen(), blurRadiusAnimation.getTarget(), backgroundAlphaAnimation.getTarget()
             );
@@ -154,7 +151,6 @@ public class Blur /*? fabric {*/ implements ModInitializer /*?}*/ {
         return (int) gradientAnimation.getRotation();
     }
 
-    //~ if >= 26.1 'GuiGraphics' -> 'GuiGraphicsExtractor'
     public static void renderRotatedGradient(GuiGraphicsExtractor context) {
         if (!BlurConfig.useGradient || backgroundAlphaAnimation.getCurrentValue() < 0.001F) return;  // there's no gradient to draw
 
@@ -216,7 +212,7 @@ public class Blur /*? fabric {*/ implements ModInitializer /*?}*/ {
             }
 
             // force a background fade-in animation for forceEnabledScreens
-            if (screenName != null &&BlurConfig.forceEnabledScreens.contains(screenName)) {
+            if (screenName != null && BlurConfig.forceEnabledScreens.contains(screenName)) {
                 blurRadiusAnimation.setTarget(BlurRadiusAnimationTarget.FadeIn);
                 backgroundAlphaAnimation.setTarget(BackgroundAlphaAnimationTarget.FadeIn);
             }
