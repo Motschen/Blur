@@ -4,11 +4,9 @@ package eu.midnightdust.blur.mixin;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import eu.midnightdust.blur.Blur;
-import eu.midnightdust.blur.config.BlurConfig;
 import java.util.List;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -33,9 +31,8 @@ public abstract class GuiRenderStateMixin {
         // blur stratum (assuming the Stratum list doesn't shrink), and ignore the ones below it, resulting in the
         // closest final image to blurring twice; which fixes all the "can only blur once per frame" crashes.
 
-
         // just blur after terrain to exclude hud from blur while in game
-        if (BlurConfig.excludeHudFromBlur && Minecraft.getInstance().level != null && !(Blur.getCurrentScreen() instanceof PauseScreen)) {
+        if (Minecraft.getInstance().level != null && (Blur.blurRadiusAnimation.terrainOnlyBlur)) {
             this.blur$blurAfterTerrainStratum();
             return;
         }

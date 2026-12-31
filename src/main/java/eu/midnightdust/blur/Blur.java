@@ -50,7 +50,7 @@ public class Blur /*? if fabric{*/ implements ModInitializer /*?}*/ {
 
     public static boolean isProcessingRenderPass = false;
     public static boolean forceRenderedBackground = false;
-    public static boolean reducedBlur = false;
+    public static boolean inGameScreen = false;
 
     public static float getGameTimeDeltaTicks() {
         //? if >= 1.21.5 {
@@ -101,7 +101,7 @@ public class Blur /*? if fabric{*/ implements ModInitializer /*?}*/ {
             blurRadiusAnimation.setTarget(BlurRadiusAnimationTarget.FadeOut);
             backgroundAlphaAnimation.setTarget(BackgroundAlphaAnimationTarget.FadeOut);
             forceRenderedBackground = false;
-            reducedBlur = false;
+            inGameScreen = false;
         } else {
             Blur.LOGGER.debug("onRender has been called multiple times in one render pass: {}, " +
                             "blur radius animation target: {}, background alpha animation target: {}",

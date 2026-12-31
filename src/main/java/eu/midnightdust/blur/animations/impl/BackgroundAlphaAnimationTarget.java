@@ -13,7 +13,7 @@ public enum BackgroundAlphaAnimationTarget implements IEnumAnimationTarget {
         target = v;
     }
 
-    public float getAnimationTarget() {
+    public float getTargetValue() {
         return target;
     }
 

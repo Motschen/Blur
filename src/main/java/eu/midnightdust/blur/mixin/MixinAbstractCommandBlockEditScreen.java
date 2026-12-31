@@ -19,7 +19,7 @@ public class MixinAbstractCommandBlockEditScreen extends Screen {
 
     @Inject(method = /*? if >= 26.1 {*/"extractRenderState"/*?} else if > 1.21.5 {*//*"render"*//*?} else {*/ /*"extractBackground" *//*?}*/, at = @At(value = "TAIL"))
     private void blur$extractContainerBlur(GuiGraphicsExtractor context/*? if < 26.4 {*/ /*, int mouseX, int mouseY, float delta *//*?}*/, CallbackInfo ci) { // Applies the blur effect in containers (Inventory, Chest, etc.)
-        if (BlurConfig.reduceInGameBlur) Blur.reducedBlur = true;
+        Blur.inGameScreen = true;
         if (BlurConfig.blurCommandBlocks && Blur.canBlur(context)) this.extractBlurredBackground(/*? if > 1.21.5 {*/ context /*?} elif <= 1.21.1 {*/ /*delta *//*?}*/);
     }
 }

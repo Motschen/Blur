@@ -10,12 +10,12 @@ public enum BlurRadiusAnimationTarget implements IEnumAnimationTarget {
 
     private final float target;
 
-    BlurRadiusAnimationTarget(float v) {
-        target = v;
+    BlurRadiusAnimationTarget(float target) {
+        this.target = target;
     }
 
-    public float getAnimationTarget() {
-        if (Blur.reducedBlur) {
+    public float getTargetValue() {
+        if (Blur.inGameScreen && BlurConfig.reduceInGameBlur) {
             return target * 0.5F;
         }
         return target;
