@@ -7,6 +7,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.awt.*;
 
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Math;
@@ -206,10 +207,14 @@ public class Blur /*? if fabric{*/ implements ModInitializer /*?}*/ {
                             "blur radius animation target: {}, background alpha animation target: {}",
                     getCurrentScreen(), blurRadiusAnimation.getTarget(), backgroundAlphaAnimation.getTarget()
             );
+            var screen = getCurrentScreen();
+
             String screenName = null;
-            if (getCurrentScreen() != null) {
+            if (screen != null) {
                 screenName = getCurrentScreen().getClass().getCanonicalName();
             }
+
+            inGameScreen = (Minecraft.getInstance().level != null) && !(screen instanceof PauseScreen);
 
             // force a background fade-in animation for forceEnabledScreens
             if (screenName != null && BlurConfig.forceEnabledScreens.contains(screenName)) {

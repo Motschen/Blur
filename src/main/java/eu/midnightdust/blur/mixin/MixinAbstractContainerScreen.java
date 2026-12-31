@@ -31,7 +31,6 @@ public class MixinAbstractContainerScreen extends Screen {
     *///?} else {
     @ModifyReturnValue(method = "isInGameUi", at = @At("RETURN"))
     public boolean blur$isInGameUi(boolean original) {
-        Blur.inGameScreen = true;
         if (BlurConfig.blurContainers) return false;
         else return original;
     }
