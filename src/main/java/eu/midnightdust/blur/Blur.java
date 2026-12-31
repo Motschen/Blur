@@ -7,6 +7,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.awt.*;
 
+import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import org.jetbrains.annotations.Nullable;
@@ -214,7 +215,10 @@ public class Blur /*? if fabric{*/ implements ModInitializer /*?}*/ {
                 screenName = getCurrentScreen().getClass().getCanonicalName();
             }
 
-            inGameScreen = (Minecraft.getInstance().level != null) && !(screen instanceof PauseScreen);
+            inGameScreen = screen != null && (Minecraft.getInstance().level != null) &&
+                    !(screen instanceof PauseScreen) &&
+                    !(screen instanceof LevelLoadingScreen)
+            ;
 
             // force a background fade-in animation for forceEnabledScreens
             if (screenName != null && BlurConfig.forceEnabledScreens.contains(screenName)) {
