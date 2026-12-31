@@ -1,10 +1,6 @@
 package eu.midnightdust.blur.mixin;
 
 import eu.midnightdust.blur.Blur;
-//? if > 1.21.5 {
-import eu.midnightdust.blur.config.BlurConfig;
-import eu.midnightdust.blur.util.HudStrataTracker;
-//?}
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 
@@ -69,11 +65,6 @@ public class MixinGui {
             ordinal = 0
     )
     public GuiGraphicsExtractor blur$beforeRenderScreen1(GuiGraphicsExtractor context) {
-        //? if > 1.21.5 {
-        if (BlurConfig.excludeHudFromBlur) {
-            ((HudStrataTracker) ((GuiRenderStateGetter) context).getGuiRenderState()).blur$captureHud();
-        }
-        //?}
         if (Blur.getCurrentScreen() == null && minecraft.level != null) {
             Blur.extractBackground(context);
         }
