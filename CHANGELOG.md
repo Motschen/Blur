@@ -1,3 +1,6 @@
+### Blur+ v6.4.1
+- Fix game crashing on some Minecraft versions by [@amiralimollaei](https://github.com/amiralimollaei) in [#177](https://github.com/Motschen/Blur/pull/177) 
+
 ## Blur+ v6.4.0
 - Added option to keep the HUD sharp behind blurred screens by [@Polyfrost](https://github.com/Polyfrost) in [#170](https://github.com/Motschen/Blur/pull/170)
 - Port to Minecraft 26.4 (Deep Freeze) by [@amiralimollaei](https://github.com/amiralimollaei) in [#172](https://github.com/Motschen/Blur/pull/172)
