@@ -24,9 +24,9 @@ public class MixinAbstractContainerScreen extends Screen {
 
     // forces containers to also render a blurred background (Inventory, Chest, etc.)
     //? if < 26.1 {
-    /*@Inject(method = "renderBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderBg(Lnet/minecraft/client/gui/GuiGraphics;FII)V", shift = At.Shift.BEFORE))
-    private void blur$renderBackground(GuiGraphics context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-        if (BlurConfig.blurContainers && Blur.canBlur(context)) this.renderBlurredBackground(/^? if > 1.21.5 {^/ context /^?} else if <= 1.21.1 {^/ /^delta ^//^?}^/);
+    /*@Inject(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderBg(Lnet/minecraft/client/gui/GuiGraphicsExtractor;FII)V", shift = At.Shift.BEFORE))
+    private void blur$extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+        if (BlurConfig.blurContainers && Blur.canBlur(context)) this.extractBlurredBackground(/^? if > 1.21.5 {^/ context /^?} elif <= 1.21.1 {^/ /^delta ^//^?}^/);
     }
     *///?} else {
     @ModifyReturnValue(method = "isInGameUi", at = @At("RETURN"))

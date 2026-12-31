@@ -26,33 +26,25 @@ stonecutter parameters {
     dependencies["fapi"] = properties.getOrNull<String>("deps.fabric_api") ?: "0"
 
     replacements {
+        // version order must be oldest to newest, don't repeat directions
+        // make sure there's no overlapping replacements in this list and inline replacements in the code
+        // test all versions round trip before commit
         string {
             direction = eval(current.version, ">=1.21.11")
             replace("ResourceLocation", "Identifier")
         }
         string {
-            direction = eval(current.version, ">=1.21")
-            replace("new ResourceLocation", "ResourceLocation.fromNamespaceAndPath")
-        }
-        string {
             direction = eval(current.version, ">=26.1")
+            replace("net.minecraft.client.gui.render.state.GuiRenderState", "net.minecraft.client.renderer.state.gui.GuiRenderState")
             replace("render(", "extractRenderState(")
-        }
-        string {
-            direction = eval(current.version, ">=26.1")
-            replace("net.minecraft.client.gui.GuiGraphics", "net.minecraft.client.gui.GuiGraphicsExtractor")
-        }
-        string {
-            direction = eval(current.version, ">=26.1")
-            replace("renderListSeparators", "extractListSeparators")
-        }
-        string {
-            direction = eval(current.version, ">=26.1")
             replace("renderContent", "extractContent")
-        }
-        string {
-            direction = eval(current.version, ">=26.1")
+            replace("renderBackground", "extractBackground")
+            replace("renderBlurredBackground", "extractBlurredBackground")
+            replace("renderTransparentBackground", "extractTransparentBackground")
+            replace("renderMenuBackground", "extractMenuBackground")
+            replace("renderListSeparators", "extractListSeparators")
             replace("drawProgressBar", "extractProgressBar")
+            replace("GuiGraphics", "GuiGraphicsExtractor")
         }
     }
 }
