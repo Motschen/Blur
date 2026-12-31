@@ -7,7 +7,13 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.awt.*;
 
+import net.minecraft.client.gui.screens.LevelLoadingScreen;
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.options.AccessibilityOptionsScreen;
+import net.minecraft.client.gui.screens.options.OptionsScreen;
+import net.minecraft.client.gui.screens.options.OptionsSubScreen;
+import net.minecraft.client.gui.screens.packs.PackSelectionScreen;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Math;
 import org.slf4j.Logger;
@@ -50,7 +56,7 @@ public class Blur /*? if fabric{*/ implements ModInitializer /*?}*/ {
 
     public static boolean isProcessingRenderPass = false;
     public static boolean forceRenderedBackground = false;
-    public static boolean reducedBlur = false;
+    public static boolean inGameScreen = false;
 
     public static float getGameTimeDeltaTicks() {
         //? if >= 1.21.5 {
@@ -101,7 +107,7 @@ public class Blur /*? if fabric{*/ implements ModInitializer /*?}*/ {
             blurRadiusAnimation.setTarget(BlurRadiusAnimationTarget.FadeOut);
             backgroundAlphaAnimation.setTarget(BackgroundAlphaAnimationTarget.FadeOut);
             forceRenderedBackground = false;
-            reducedBlur = false;
+            inGameScreen = false;
         } else {
             Blur.LOGGER.debug("onRender has been called multiple times in one render pass: {}, " +
                             "blur radius animation target: {}, background alpha animation target: {}",
@@ -206,10 +212,14 @@ public class Blur /*? if fabric{*/ implements ModInitializer /*?}*/ {
                             "blur radius animation target: {}, background alpha animation target: {}",
                     getCurrentScreen(), blurRadiusAnimation.getTarget(), backgroundAlphaAnimation.getTarget()
             );
+            var screen = getCurrentScreen();
+
             String screenName = null;
-            if (getCurrentScreen() != null) {
+            if (screen != null) {
                 screenName = getCurrentScreen().getClass().getCanonicalName();
             }
+
+            inGameScreen = screen != null && Minecraft.getInstance().level != null && !screen.isPauseScreen() && !(screen instanceof LevelLoadingScreen);
 
             // force a background fade-in animation for forceEnabledScreens
             if (screenName != null && BlurConfig.forceEnabledScreens.contains(screenName)) {

@@ -2,25 +2,30 @@ package eu.midnightdust.blur.animations;
 
 import eu.midnightdust.blur.Blur;
 import eu.midnightdust.blur.config.BlurConfig;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Math;
 
 
 public abstract class AbstractAnimationHandler<E extends Enum<E> & IEnumAnimationTarget> implements IAnimationHandler<E> {
-    private AnimationState<E> state = new AnimationState<E>(
-            0.0F,
-            0.0F,
-            0.0F,
-            null
-    );
-    private E newTarget = null;
+    private final AnimationState state;
+    protected E target = null;
+    protected E pendingTarget = null;
 
-    public AnimationState<E> stepAnimation(float deltaSeconds, BlurConfig.Easing easing) {
-        float newTimeState = Math.clamp(0, 1, getTimeState() + (1000 * deltaSeconds / getAnimationTimeMillis()));
+    public AbstractAnimationHandler(E defaultAnimationState) {
+        this.target = defaultAnimationState;
+        state = new AnimationState(
+                0.0F,
+                defaultAnimationState.getTargetValue(),
+                defaultAnimationState.getTargetValue(),
+                defaultAnimationState.getTargetValue()
+        );
+    }
 
-        var newValue = Math.lerp(state.startValue(), state.target().getAnimationTarget(), easing.apply((double) newTimeState).floatValue());
+    public void stepAnimation(float deltaSeconds, BlurConfig.Easing easing) {
+        float newTimeState = Math.clamp(0, 1, state.time + (1000 * deltaSeconds / getAnimationTimeMillis()));
+        var newValue = Math.lerp(state.startValue, state.targetValue, easing.apply((double) newTimeState).floatValue());
 
-        return new AnimationState<E>(newTimeState, state.startValue(), newValue, state.target());
+        state.time = newTimeState;
+        state.value = newValue;
     }
 
     @Override
@@ -31,51 +36,53 @@ public abstract class AbstractAnimationHandler<E extends Enum<E> & IEnumAnimatio
         return getTarget().getAnimationTimeMillis();
     }
 
+    /// must be called only once per frame, when called it initiates pending animations (if any) and calls `stepAnimation`.
     @Override
     public void updateAnimation(float deltaSeconds, BlurConfig.Easing easing) {
         if (getAnimationTimeMillis() == 0 || deltaSeconds <= 0) return;
-        if (newTarget != null){
-            resetTarget(newTarget);
-            newTarget = null;
+        if (pendingTarget != null) {
+            initNewTarget(deltaSeconds, easing);
         }
-        if (getTarget() == null) return;
+        if (getTarget() == null || getTimeState() > 0.99) return;
         // actually update the animation
-        state = stepAnimation(deltaSeconds, easing);
+        stepAnimation(deltaSeconds, easing);
+    }
+
+    protected void initNewTarget(float deltaSeconds, BlurConfig.Easing easing) {
+        Blur.LOGGER.info("New Animation Target: {}.{}", pendingTarget.getClass().getCanonicalName(), pendingTarget);
+
+        target = pendingTarget;
+        state.startValue = state.value;
+        state.targetValue = pendingTarget.getTargetValue();
+        state.time = 0.0F;
+        pendingTarget = null;
     }
 
     @Override
     public float getCurrentValue() {
-        return state.currentValue();
+        return state.value;
     }
 
     @Override
     public float getTimeState() {
-        return state.timeState();
+        return state.time;
     }
 
     @Override
-    public @Nullable E getTarget() {
-        return state.target();
+    public E getTarget() {
+        return target;
     }
 
     @Override
     public void setTarget(E target) {
-        if (target == newTarget) return;
+        // same target is pending, return
+        if (target == pendingTarget) return;
+        // same target as our current, clear pending state
         if (target == getTarget()) {
-            newTarget = null;
+            pendingTarget = null;
         } else {
-            newTarget = target;
+            // new pending target
+            pendingTarget = target;
         }
-    }
-
-    public void resetTarget(E target) {
-        Blur.LOGGER.debug("New Animation Target: {}", target);
-
-        state = new AnimationState<E>(
-                0.0F,
-                getCurrentValue(),
-                getCurrentValue(),
-                target
-        );
     }
 }

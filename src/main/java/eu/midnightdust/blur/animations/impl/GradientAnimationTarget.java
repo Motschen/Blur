@@ -13,7 +13,7 @@ public enum GradientAnimationTarget implements IEnumAnimationTarget {
         target = v;
     }
 
-    public float getAnimationTarget() {
+    public float getTargetValue() {
         return target;
     }
 
